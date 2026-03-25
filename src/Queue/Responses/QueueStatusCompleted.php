@@ -17,14 +17,14 @@ class QueueStatusCompleted extends QueueStatus
      * @param array<string, mixed> $metrics
      */
     public function __construct(
-        string $cancelUrl,
         public readonly ?array $logs,
         public readonly array $metrics,
         string $requestId,
-        string $responseUrl,
-        string $statusUrl,
+        ?string $cancelUrl = null,
+        ?string $responseUrl = null,
+        ?string $statusUrl = null,
     ) {
-        parent::__construct($cancelUrl, $requestId, $responseUrl, $statusUrl);
+        parent::__construct($requestId, $cancelUrl, $responseUrl, $statusUrl);
     }
 
     /**

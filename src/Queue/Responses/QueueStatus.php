@@ -26,10 +26,10 @@ abstract class QueueStatus implements JsonSerializable, Stringable, WithResponse
      * Create a new queue status instance.
      */
     public function __construct(
-        public readonly string $cancelUrl,
         public readonly string $requestId,
-        public readonly string $responseUrl,
-        public readonly string $statusUrl,
+        public readonly ?string $cancelUrl = null,
+        public readonly ?string $responseUrl = null,
+        public readonly ?string $statusUrl = null,
     ) {
     }
 
@@ -42,24 +42,24 @@ abstract class QueueStatus implements JsonSerializable, Stringable, WithResponse
     {
         return match ($data['status']) {
             'COMPLETED' => new QueueStatusCompleted(
-                cancelUrl: $data['cancel_url'],
                 logs: $data['logs'] ?? null,
-                metrics: $data['metrics'] ?? [], // @phpstan-ignore-line - Legacy apps might not return metrics.
-                requestId: $data['request_id'],
+                metrics: $data['metrics'] ?? [],
+                requestId: $data['request_id'], // @phpstan-ignore-line - Legacy apps might not return metrics.
+                cancelUrl: $data['cancel_url'],
                 responseUrl: $data['response_url'],
                 statusUrl: $data['status_url'],
             ),
             'IN_PROGRESS' => new QueueStatusInProgress(
-                cancelUrl: $data['cancel_url'],
                 logs: $data['logs'] ?? null,
                 requestId: $data['request_id'],
+                cancelUrl: $data['cancel_url'],
                 responseUrl: $data['response_url'],
                 statusUrl: $data['status_url'],
             ),
             'IN_QUEUE' => new QueueStatusQueued(
-                cancelUrl: $data['cancel_url'],
                 position: $data['queue_position'],
                 requestId: $data['request_id'],
+                cancelUrl: $data['cancel_url'],
                 responseUrl: $data['response_url'],
                 statusUrl: $data['status_url'],
             ),

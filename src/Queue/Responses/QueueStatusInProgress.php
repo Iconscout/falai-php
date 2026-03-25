@@ -16,13 +16,13 @@ class QueueStatusInProgress extends QueueStatus
      * @param ?list<FalAIQueueLogEntry> $logs
      */
     public function __construct(
-        string $cancelUrl,
         public readonly ?array $logs,
         string $requestId,
-        string $responseUrl,
-        string $statusUrl,
+        ?string $cancelUrl = null,
+        ?string $responseUrl = null,
+        ?string $statusUrl = null,
     ) {
-        parent::__construct($cancelUrl, $requestId, $responseUrl, $statusUrl);
+        parent::__construct($requestId, $cancelUrl, $responseUrl, $statusUrl);
     }
 
     /**
