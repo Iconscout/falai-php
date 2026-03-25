@@ -13,13 +13,13 @@ class QueueStatusQueued extends QueueStatus
      * Create a new queued status instance.
      */
     public function __construct(
-        string $cancelUrl,
         public readonly int $position,
         string $requestId,
-        string $responseUrl,
-        string $statusUrl,
+        ?string $cancelUrl = null,
+        ?string $responseUrl = null,
+        ?string $statusUrl = null,
     ) {
-        parent::__construct($cancelUrl, $requestId, $responseUrl, $statusUrl);
+        parent::__construct($requestId, $cancelUrl, $responseUrl, $statusUrl);
     }
 
     /**
